@@ -29,4 +29,6 @@ useradd -g hdfs lisa
 useradd -g hdfs manager
 useradd -g hdfs anonymous
 hdfs dfs -chmod 777 /user/iceberg/warehouse/
+hdfs dfs -mkdir -p /user/hive/warehouse
+hdfs dfs -chmod -R 777 /user/hive/warehouse
 tail -f /dev/null

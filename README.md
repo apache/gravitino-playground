@@ -513,10 +513,29 @@ curl -X POST -H "Accept: application/vnd.gravitino.v1+json" \
 
 ### Associate the Policy with the Table
 
+Policies are selected through tags: create a tag, associate the policy with the tag, then tag the table. The `ALL_VALUES` selector applies the policy to every object that carries the tag:
+
 ```bash
 curl -X POST -H "Accept: application/vnd.gravitino.v1+json" \
   -H "Content-Type: application/json" \
-  -d '{"policiesToAdd": ["unused_table_policy"]}' \
+  -d '{"name": "stale_candidate", "comment": "Tables to check for staleness"}' \
+  http://localhost:8090/api/metalakes/metalake_demo/tags
+
+curl -X POST -H "Accept: application/vnd.gravitino.v1+json" \
+  -H "Content-Type: application/json" \
+  -d '{"selector": {"type": "ALL_VALUES"}}' \
+  http://localhost:8090/api/metalakes/metalake_demo/tags/stale_candidate/policies/unused_table_policy
+
+curl -X POST -H "Accept: application/vnd.gravitino.v1+json" \
+  -H "Content-Type: application/json" \
+  -d '{"tagsToAdd": ["stale_candidate"]}' \
+  http://localhost:8090/api/metalakes/metalake_demo/objects/table/catalog_hive.sales.customers/tags
+```
+
+Confirm the table now resolves the policy:
+
+```bash
+curl -H "Accept: application/vnd.gravitino.v1+json" \
   http://localhost:8090/api/metalakes/metalake_demo/objects/table/catalog_hive.sales.customers/policies
 ```
 
