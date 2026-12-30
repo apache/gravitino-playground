@@ -46,6 +46,7 @@ done
 
 # Copy gravitino.conf
 cp /tmp/gravitino/gravitino.conf ${GRAVITINO_HOME}/conf/gravitino.conf
+cp /tmp/gravitino/scripts/drop_unused_tables.sh /tmp/drop_unused_tables.sh && chmod +x /tmp/drop_unused_tables.sh
 
 # If auth is enabled, remove the PassThroughAuthorizer configuration
 if [ "${GRAVITINO_AUTH_ENABLE}" == "true" ]; then
